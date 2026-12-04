@@ -1,0 +1,16 @@
+# Minotaur roadmap
+- [x] Check Google configuration/session navigation and resume viewing
+- [x] Validate resume/certificate ownership and reject duplicate certificates
+- [x] Review all 102 course links; 12 confirmed direct free-credential courses; hide unverified recommendations
+- [x] Manual course progress and completion → certificate upload
+- [x] Preserve resume history with latest/previous/next viewing
+- [ ] Final Google account-picker login — requires the owner to retry Google consent; provider configuration and signed-in navigation checked
+- [x] Offer page, Google + phone sign-in, onboarding, dashboard
+- [x] Resume upload + AI analysis + course recommendations (102 seeded courses)
+- [x] Certificate upload → auto-updated resume PDF
+- [x] Admin panel: HR/company CSV import, students list
+- [x] Daily outreach selection + scheduled job (queues sends)
+- [ ] Phone OTP: needs SMS provider set up in Auth settings (waiting on owner)
+- [ ] Payments ₹1499 via Razorpay — waiting on Razorpay connection
+- [ ] Actual email sending — waiting on owner's sending mailbox (SMTP) details
+- [ ] Expand course bank to 1,000+
