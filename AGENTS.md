@@ -30,14 +30,24 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Minotaur rules
-- Course matching: the text model picks from the `courses` table catalog (index list in prompt); switch to embeddings once the bank exceeds ~1,000 rows. Why: small bank fits in one prompt.
+- Course matching: live web search (Firecrawl) + AI pick the top 10 course pages per resume, links checked at fetch time, saved as courses with verification_status "web" (`src/lib/course-search.server.ts`). Why: owner wants current internet courses, not the uploaded bank.
 - Daily outreach selection lives in `src/lib/outreach.ts` (`pickContacts`, tested); the cron route only queues rows. Why: keep the sending rule testable and separate from the mail transport.
-- Resume bulk outreach must not use Lovable app emails (one-to-one only); it needs the owner's own SMTP/mail transport. Why: bulk sends violate app-email rules.
+- Outreach uses a database run lease, per-student batches and India-day sent/test-sent counts; uncertain sends remain held for review. Why: repeated scheduled runs must not duplicate mail or exceed plan quotas.
+- Pro/Pro Max outreach excludes untagged contacts and rechecks matching at send time; admins explicitly review tracks. Why: a missing track must not silently bypass matching.
+- Company-track research retains official source evidence and leaves uncertain matches untagged; contact reads use bounded pagination in admin and outreach. Why: unsupported labels and the Data API row ceiling must not distort company matching.
+- Mentor requests use an atomic service-only booking function; internship and payment history are owner/admin-readable server-written records. Why: preserve session limits and never treat manual plan grants as payments.
+- Resume outreach sends from each student's own Gmail via the google_mail App User Connector (encrypted keys in `app_user_connections`, `src/lib/outreach-mailer.server.ts`); `OUTREACH_TEST_RECIPIENT` redirects all sends while testing. Why: owner wants HRs to get mail from the student's address; bulk sends must not use Lovable app emails.
 - Resumes/certificates live in private buckets under `<user_id>/...`; server functions check the path prefix. Why: storage RLS keys on the first folder.
 - Admin access via `user_roles` + `has_role`. Why: avoid privilege escalation.
 - Reviewed document writes go through the service-role-only atomic persistence function after authenticated owner/content checks; resume snapshots are trigger-generated. Why: prevent bypassing checks and preserve history without partial certificate saves.
-- Course links and new matching require recent direct-provider review and a free completion credential; progress is changed only by explicit controls. Why: directory links and clicks do not establish course validity or learning progress.
+- Courses show only when checked within 30 days (web-found, or reviewed with free credential); progress changes only via explicit controls. Why: stale links and clicks do not establish validity or progress.
 - Resume viewing downloads private files through the browser client and uses short-lived object URLs. Why: server-local storage URLs and expired links cannot reliably open in the preview.
 - Render PDF pages with dynamically loaded PDF.js and its bundled worker, not browser PDF iframes. Why: embedded browser viewers can stay blank on mobile and in preview contexts.
 - Uploaded document objects are immutable to browser users; reviewed record writes are server-only. Why: prevent replacing a file after its content has passed validation.
 - Hosting: vite.config.ts pins nitro preset "vercel" for the GitHub→Vercel deploy; Lovable builds override it. Why: the user deploys the synced repo to Vercel.
+- Vercel forwards only `/~oauth/:path*` through the published Lovable host via root `vercel.json`; external return URLs must also be allowed in Cloud Auth. Why: Vercel has no managed OAuth proxy and forwarding alone does not authorize a return domain.
+
+- Resume upload and course search require an active, unexpired subscription (`hasActivePlan`). Why: paid plans unlock these features.
+- Plan tiers (lite/pro/pro_max) and their limits/feature flags live only in `src/lib/plans.ts` (tested); `subscriptions.plan` stores the tier. Why: one source for daily limits, ATS, personalization and track matching.
+- ATS scoring runs on the first reviewed upload and every certificate/update for eligible plans, saves only against the scored version, and exposes an owner-authenticated missing-score recovery action. Why: prevent silent missing scores and attaching stale results to a replaced resume.
+- Sign-in pages: /auth (log in), /signup (password + email link verification; typed code needs custom auth emails on an owned domain), /forgot-password, /reset-password share `AuthShell`. Why: owner wants separate linked pages.

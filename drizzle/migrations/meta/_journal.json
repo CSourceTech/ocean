@@ -29,6 +29,27 @@
       "when": 1796331172176,
       "tag": "0003_complete_reviewed_resume_save",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796380067095,
+      "tag": "0004_app_user_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796457907590,
+      "tag": "0005_plan_tiers_ats_contact_track",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796460516581,
+      "tag": "0006_student_services_and_outreach_controls",
+      "breakpoints": true
     }
   ]
 }

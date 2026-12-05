@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Minotaur by MinuteHire — 36,000 companies a year" },
+      { title: "Ocean by MinuteHire — 36,000 companies a year" },
       { name: "description", content: "Send your resume to 100 companies every day, earn free certificates and keep your resume fresh — ₹1499/year." },
       { name: "author", content: "MinuteHire" },
-      { property: "og:title", content: "Minotaur by MinuteHire" },
+      { property: "og:title", content: "Ocean by MinuteHire" },
       { property: "og:description", content: "100 companies daily. 3,000 monthly. 36,000 a year." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

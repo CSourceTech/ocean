@@ -1,4 +1,18 @@
 # Minotaur roadmap
+- [x] Hide the published Lovable badge; verify home, login and signup show no visible Lovable text
+- [ ] Remove platform branding from sign-in redirect addresses — managed Google OAuth necessarily uses oauth.lovable.app; cannot hide that browser destination with the Vercel rewrite
+- [x] Add tested Vercel forwarding for managed Google OAuth paths
+- [ ] Verify Google login on minutehire.in — Vercel forwarding is live (repo `vercel.json` pushed, `/~oauth/initiate` now redirects to the sign-in broker); blocked only on `https://www.minutehire.in/**` and `https://minutehire.in/**` missing from Auth Redirect URLs
+- [x] Verify first-upload ATS scoring and backfill existing eligible resumes (Jatin 73/100; first test upload 82/100)
+- [x] Outreach every 30 minutes with per-student daily quotas; keep test mode as requested; redirected Gmail test accepted
+- [x] Prompt active students to connect Gmail before daily applications
+- [ ] Public Gmail availability — owner must submit/publish the Google consent app
+- [x] Contact bulk tagging, CSV updates and strict Pro/Pro Max matching; 10 contacts tagged from reviewed company sources
+- [x] Independently research all 1,455 unclassified company/domain groups; label 1,397 contacts from cited official evidence; preserve 10 existing labels, leave 435 uncertain contacts unclassified, and resume 68 matching skipped test-queue rows
+- [x] Remove the 1,000-contact read cutoff from admin and outreach using tested bounded pagination
+- [ ] Resolve 435 uncertain contact tracks — public sources are inaccessible, ambiguous, or do not support a safe classification; do not guess
+- [x] Pro Max mentor booking/counts and internship tracking with admin management
+- [x] Admin plan/expiry management and real payment-history view (no fabricated payment entries)
 - [x] Check Google configuration/session navigation and resume viewing
 - [x] Validate resume/certificate ownership and reject duplicate certificates
 - [x] Review all 102 course links; 12 confirmed direct free-credential courses; hide unverified recommendations
@@ -10,7 +24,13 @@
 - [x] Certificate upload → auto-updated resume PDF
 - [x] Admin panel: HR/company CSV import, students list
 - [x] Daily outreach selection + scheduled job (queues sends)
-- [ ] Phone OTP: needs SMS provider set up in Auth settings (waiting on owner)
-- [ ] Payments ₹1499 via Razorpay — waiting on Razorpay connection
-- [ ] Actual email sending — waiting on owner's sending mailbox (SMTP) details
-- [ ] Expand course bank to 1,000+
+- [x] Email 6-digit code sign-up (replaces phone OTP)
+- [x] Rename to Ocean by MinuteHire, ocean waves, sign-in page menu
+- [x] Lite / Pro / Pro Max plans: limits, ATS scoring, track-matched personalized emails, Pro Max perks
+- [x] Plan prices set (Lite ₹1999, Pro ₹8500, Pro Max ₹20000 after discount)
+- [ ] Payments via Razorpay — built-in payments unavailable for India; waiting on Razorpay keys
+- [x] Student Gmail test delivery verified; public access still depends on the Google approval task above
+- [x] Live web search for top 10 courses per resume (replaces fixed course bank)
+- [x] Jatin test account marked paid for 1 month
+- [x] Separate Log in / Sign up / Forgot password pages with password + email code verification
+- [x] Email link sends users to the app, not Lovable (use published site; signup redirect lands on dashboard)

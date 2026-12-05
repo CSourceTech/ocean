@@ -14,6 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_user_connections: {
+        Row: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at: string
+          id: string
+          reconnect_required: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          connection_key_ciphertext: string
+          connector_id: string
+          created_at?: string
+          id?: string
+          reconnect_required?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          connection_key_ciphertext?: string
+          connector_id?: string
+          created_at?: string
+          id?: string
+          reconnect_required?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       certificates: {
         Row: {
           content_hash: string | null
@@ -124,6 +155,7 @@ export type Database = {
           industry: string | null
           location: string | null
           name: string | null
+          track: string | null
         }
         ComputedFields: never
         Insert: {
@@ -135,6 +167,7 @@ export type Database = {
           industry?: string | null
           location?: string | null
           name?: string | null
+          track?: string | null
         }
         Update: {
           active?: boolean
@@ -145,6 +178,94 @@ export type Database = {
           industry?: string | null
           location?: string | null
           name?: string | null
+          track?: string | null
+        }
+        Relationships: []
+      }
+      internship_placements: {
+        Row: {
+          certificate_url: string | null
+          ends_on: string | null
+          notes: string | null
+          organization: string | null
+          starts_on: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_url?: string | null
+          ends_on?: string | null
+          notes?: string | null
+          organization?: string | null
+          starts_on?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          certificate_url?: string | null
+          ends_on?: string | null
+          notes?: string | null
+          organization?: string | null
+          starts_on?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      mentor_bookings: {
+        Row: {
+          created_at: string
+          id: string
+          mentor: string
+          notes: string | null
+          preferred_at: string
+          scheduled_at: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          mentor: string
+          notes?: string | null
+          preferred_at: string
+          scheduled_at?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mentor?: string
+          notes?: string | null
+          preferred_at?: string
+          scheduled_at?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      outreach_run_lock: {
+        Row: {
+          expires_at: string | null
+          id: number
+          token: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at?: string | null
+          id: number
+          token?: string | null
+        }
+        Update: {
+          expires_at?: string | null
+          id?: number
+          token?: string | null
         }
         Relationships: []
       }
@@ -183,6 +304,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      payment_history: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          paid_at: string | null
+          plan: string
+          provider: string
+          reference: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          plan: string
+          provider: string
+          reference: string
+          status: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          paid_at?: string | null
+          plan?: string
+          provider?: string
+          reference?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       profiles: {
         Row: {
@@ -287,6 +445,8 @@ export type Database = {
       }
       resumes: {
         Row: {
+          ats_score: number | null
+          ats_tips: Json | null
           file_name: string | null
           file_path: string | null
           id: string
@@ -298,6 +458,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          ats_score?: number | null
+          ats_tips?: Json | null
           file_name?: string | null
           file_path?: string | null
           id?: string
@@ -308,6 +470,8 @@ export type Database = {
           version?: number
         }
         Update: {
+          ats_score?: number | null
+          ats_tips?: Json | null
           file_name?: string | null
           file_path?: string | null
           id?: string
@@ -324,6 +488,7 @@ export type Database = {
           amount: number
           expires_at: string | null
           paid_at: string | null
+          plan: string
           status: string
           user_id: string
         }
@@ -332,6 +497,7 @@ export type Database = {
           amount?: number
           expires_at?: string | null
           paid_at?: string | null
+          plan?: string
           status?: string
           user_id: string
         }
@@ -339,6 +505,7 @@ export type Database = {
           amount?: number
           expires_at?: string | null
           paid_at?: string | null
+          plan?: string
           status?: string
           user_id?: string
         }
@@ -368,12 +535,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      acquire_outreach_lock: { Args: { p_token: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      release_outreach_lock: { Args: { p_token: string }; Returns: undefined }
+      request_mentor_booking: {
+        Args: { p_mentor: string; p_preferred_at: string; p_user_id: string }
+        Returns: string
       }
       save_reviewed_document: {
         Args: {

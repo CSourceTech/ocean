@@ -27,7 +27,12 @@ export function assertCertificateReview(review: { is_certificate: boolean; recip
 }
 export function isVerifiedCourse(course: { verification_status: string; free_certificate: boolean; checked_at: string | null }, now = Date.now()) {
   const checked = course.checked_at ? Date.parse(course.checked_at) : NaN;
-  return course.verification_status === "verified" && course.free_certificate && Number.isFinite(checked) && checked <= now && now - checked < 30 * 86400000;
+  const fresh = Number.isFinite(checked) && checked <= now && now - checked < 30 * 86400000;
+  // "web" = found live on the internet and its link opened at check time.
+  return fresh && (course.verification_status === "web" || (course.verification_status === "verified" && course.free_certificate));
+}
+export function hasActivePlan(sub: { status: string; expires_at: string | null } | null, now = Date.now()) {
+  return !!sub && sub.status === "active" && !!sub.expires_at && Date.parse(sub.expires_at) > now;
 }
 export function assertDocumentFormat(bytes: Uint8Array, fileName: string, certificate = false) {
   if (!bytes.length || bytes.length > 10 * 1024 * 1024) throw new Error("Choose a file smaller than 10 MB.");

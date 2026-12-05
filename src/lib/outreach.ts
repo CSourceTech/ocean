@@ -1,5 +1,14 @@
 export type SendRecord = { contactId: string; version: number };
 
+/** Quotas reset at midnight India time, regardless of server timezone. */
+export function outreachDayStart(now = Date.now()) {
+  const offset = 330 * 60 * 1000;
+  return new Date(Math.floor((now + offset) / 86400000) * 86400000 - offset).toISOString();
+}
+export function remainingOutreachQuota(limit: number, sentToday: number) {
+  return Math.max(0, limit - sentToday);
+}
+
 /**
  * Picks today's contacts for one student.
  * - Resume changed since the last send: re-send the new version to contacts already reached first.
