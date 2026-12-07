@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/~oauth/:path*",
-      "destination": "https://resume-roots-course-finder.lovable.app/~oauth/:path*"
+      "source": "/(.*)",
+      "destination": "https://resume-roots-course-finder.lovable.app/$1"
     }
   ]
 }
